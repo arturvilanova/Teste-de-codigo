@@ -40,6 +40,41 @@ button {
     justify-content: center;
 }
 
+/* QUADRO DAS PLATAFORMAS */
+
+.platform-bar {
+    width: 100%;
+    max-width: 390px;
+    min-height: 49px;
+    margin: 0 auto 25px;
+    padding: 8px 12px;
+
+    display: grid;
+    grid-template-columns: auto 1fr 1fr 1.45fr;
+    align-items: center;
+    justify-items: center;
+    gap: 9px;
+
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px #0002;
+}
+
+.platform-title {
+    color: #101010;
+    font-size: clamp(14px, 4vw, 19px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+
+.platform-logo {
+    width: 100%;
+    height: 25px;
+    display: block;
+    object-fit: contain;
+}
+
 /* CAPA */
 
 .album-container {
@@ -66,7 +101,7 @@ button {
     position: absolute;
     inset: 0;
     overflow: hidden;
-    border-radius: 14px;
+    border-radius: 12px;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
     box-shadow: 0 12px 30px #0003;
@@ -87,24 +122,24 @@ button {
 
 .album-info {
     text-align: center;
-    margin-top: 26px;
+    margin-top: 24px;
 }
 
 .album-info h1 {
-    font-size: clamp(25px, 5vw, 34px);
+    font-size: clamp(23px, 5vw, 34px);
     font-weight: 700;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .album-info p {
-    font-size: clamp(21px, 4vw, 28px);
+    font-size: clamp(20px, 4vw, 28px);
     color: #c5cbd2;
 }
 
 /* PROGRESSO */
 
 .progress-area {
-    margin-top: 40px;
+    margin-top: 32px;
 }
 
 .progress-bar {
@@ -114,6 +149,7 @@ button {
     border-radius: 20px;
     position: relative;
     cursor: pointer;
+    touch-action: none;
 }
 
 .progress-fill {
@@ -139,7 +175,7 @@ button {
 .time-info {
     display: flex;
     justify-content: space-between;
-    margin-top: 15px;
+    margin-top: 13px;
     font-size: 17px;
     color: #d0d5dc;
 }
@@ -149,7 +185,7 @@ button {
 .controls {
     width: 100%;
     max-width: 390px;
-    margin: 35px auto 0;
+    margin: 32px auto 0;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     align-items: center;
@@ -207,45 +243,65 @@ button {
 
 @media (max-height: 750px) {
     .player {
-        padding-top: 14px;
-        padding-bottom: 14px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .platform-bar {
+        margin-bottom: 16px;
+        min-height: 43px;
+    }
+
+    .platform-logo {
+        height: 22px;
     }
 
     .album-container {
-        width: min(100%, 340px, 36svh);
+        width: min(100%, 340px, 34svh);
     }
 
     .album-info {
-        margin-top: 19px;
+        margin-top: 16px;
     }
 
     .album-info h1 {
-        font-size: 25px;
-        margin-bottom: 7px;
+        font-size: 24px;
+        margin-bottom: 6px;
     }
 
     .album-info p {
-        font-size: 21px;
+        font-size: 20px;
     }
 
     .progress-area {
-        margin-top: 28px;
+        margin-top: 23px;
     }
 
     .controls {
-        margin-top: 25px;
+        margin-top: 22px;
     }
 
     .play-btn {
-        width: 68px;
-        height: 68px;
+        width: 66px;
+        height: 66px;
     }
 }
+
+/* CELULARES ESTREITOS */
 
 @media (max-width: 380px) {
     .player {
         padding-left: 6%;
         padding-right: 6%;
+    }
+
+    .platform-bar {
+        gap: 5px;
+        padding: 7px 8px;
+    }
+
+    .platform-logo {
+        height: 21px;
     }
 
     .control-btn {
@@ -258,8 +314,8 @@ button {
     }
 
     .play-btn {
-        width: 68px;
-        height: 68px;
+        width: 66px;
+        height: 66px;
     }
 }
 
@@ -274,6 +330,29 @@ button {
 <body>
 
 <main class="player">
+
+    <!-- QUADRO SUPERIOR -->
+
+    <div class="platform-bar">
+
+        <span class="platform-title">Alô...</span>
+
+        <img
+            class="platform-logo"
+            src="1000413436.png"
+            alt="Spotify">
+
+        <img
+            class="platform-logo"
+            src="1000413434.png"
+            alt="Deezer">
+
+        <img
+            class="platform-logo"
+            src="1000413437.png"
+            alt="YouTube Music">
+
+    </div>
 
     <!-- CAPA E CONTRACAPA -->
 
@@ -372,11 +451,18 @@ button {
 
     </section>
 
-    <audio id="audio" preload="metadata" src="SpotiDownloader.com - Alô... Estou Chamando - Carlos Alexandre.mp3"></audio>
+    <!-- ÁUDIO -->
+
+    <audio
+        id="audio"
+        preload="metadata"
+        src="SpotiDownloader.com - Alô... Estou Chamando - Carlos Alexandre.mp3">
+    </audio>
 
 </main>
 
 <script>
+
 const audio = document.getElementById("audio");
 const albumCard = document.getElementById("albumCard");
 
@@ -407,7 +493,8 @@ function formatTime(time) {
 
 function updatePlayIcon() {
     if (audio.paused) {
-        playIcon.innerHTML = '<path d="M7 4v16l13-8z"/>';
+        playIcon.innerHTML =
+            '<path d="M7 4v16l13-8z"/>';
     } else {
         playIcon.innerHTML =
             '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
@@ -447,14 +534,20 @@ audio.addEventListener("timeupdate", () => {
 
 /* MOVER A BARRA */
 
-progressBar.addEventListener("click", event => {
+function seekAudio(event) {
     if (!audio.duration) return;
 
     const rect = progressBar.getBoundingClientRect();
-    const position = (event.clientX - rect.left) / rect.width;
+
+    const position = Math.max(
+        0,
+        Math.min(1, (event.clientX - rect.left) / rect.width)
+    );
 
     audio.currentTime = position * audio.duration;
-});
+}
+
+progressBar.addEventListener("click", seekAudio);
 
 /* REINICIAR FAIXA */
 
@@ -492,6 +585,7 @@ shuffleBtn.addEventListener("click", () => {
 albumCard.addEventListener("click", () => {
     albumCard.classList.toggle("flipped");
 });
+
 </script>
 
 </body>
