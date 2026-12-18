@@ -1,193 +1,840 @@
+
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lindos Horizontes</title>
-    
-    <style>
-        body {
-            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f0f2f5;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#304454">
+<title>MY MUSIC</title>
 
-        /* 1. FUNDO ESCURO */
-        #modalOverlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.75);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.4s ease;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        #modalOverlay.ativo {
-            opacity: 1;
-            visibility: visible;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: #304454;
+    color: white;
+    min-height: 100vh;
+    padding-bottom: 35px;
+}
 
-        /* 2. CARD FLUTUANTE */
-        .card-flutuante {
-            background: #ffffff;
-            padding: 35px 25px;
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-            max-width: 360px;
-            width: 85%;
-            text-align: center;
-            position: relative;
-            transform: scale(0.8);
-            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
+button {
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    border: none;
+    background: none;
+}
 
-        #modalOverlay.ativo .card-flutuante {
-            transform: scale(1);
-        }
+header {
+    height: 65px;
+    padding: 0 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
 
-        /* BOTÃO FECHAR */
-        .botao-fechar {
-            position: absolute;
-            top: 15px;
-            right: 20px;
-            background: none;
-            border: none;
-            font-size: 32px;
-            color: #999;
-            cursor: pointer;
-            line-height: 1;
-        }
+.logo {
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
 
-        /* TEXTOS */
-        .emoji-topo {
-            font-size: 45px;
-            margin-bottom: 10px;
-            display: block;
-        }
-        
-        .card-flutuante h2 {
-            margin: 10px 0;
-            color: #1a1a1a;
-            font-size: 22px;
-        }
-        
-        .card-flutuante p {
-            color: #555;
-            line-height: 1.5;
-            font-size: 15px;
-            margin-bottom: 25px;
-        }
+header button {
+    font-size: 26px;
+}
 
-        /* OPÇÕES DE COMPARTILHAMENTO */
-        .opcoes-share {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
+main {
+    max-width: 550px;
+    margin: auto;
+    padding: 25px 28px 40px;
+}
 
-        .btn-share {
-            width: 100%;
-            padding: 14px;
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            transition: opacity 0.2s, transform 0.2s;
-            text-decoration: none;
-            box-sizing: border-box;
-        }
+/* ÁLBUM */
 
-        .btn-share:active {
-            transform: scale(0.98);
-        }
+.album-area {
+    display: flex;
+    justify-content: center;
+    perspective: 1200px;
+}
 
-        /* Cores das Redes */
-        .whatsapp { background-color: #25D366; }
-        .whatsapp:hover { background-color: #1ebd5c; }
-        
-        .whatsapp-status { background-color: #128C7E; }
-        .whatsapp-status:hover { background-color: #075e54; }
+.album-card {
+    width: min(100%, 410px);
+    aspect-ratio: 1;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform .9s cubic-bezier(.2,.7,.2,1);
+    cursor: pointer;
+    outline: none;
+}
 
-        /* Ícones SVG do Whatsapp */
-        .btn-share svg {
-            width: 20px;
-            height: 20px;
-            fill: white;
-        }
-    </style>
+.album-card.flipped {
+    transform: rotateY(180deg);
+}
+
+.album-face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 15px 40px #0005;
+    background: #263845;
+}
+
+.album-face img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.album-back {
+    transform: rotateY(180deg);
+}
+
+.flip-hint {
+    text-align: center;
+    color: #c1cbd1;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+/* INFORMAÇÕES */
+
+.album-info {
+    margin-top: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.album-info h1 {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.album-info p {
+    color: #c2ccd3;
+    font-size: 16px;
+}
+
+.favorite {
+    font-size: 30px;
+    color: #c5d0d7;
+}
+
+.favorite.active {
+    color: #80df83;
+}
+
+/* PROGRESSO */
+
+.progress-area {
+    margin-top: 35px;
+}
+
+.progress {
+    width: 100%;
+    accent-color: #80df83;
+    cursor: pointer;
+}
+
+.times {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #c1cbd1;
+    margin-top: 9px;
+}
+
+/* CONTROLES */
+
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 34px;
+}
+
+.control {
+    font-size: 24px;
+    padding: 8px;
+    color: #fff;
+}
+
+.control.active {
+    color: #80df83;
+}
+
+.play {
+    width: 65px;
+    height: 65px;
+    background: white;
+    color: #304454;
+    border-radius: 50%;
+    font-size: 28px;
+    display: grid;
+    place-items: center;
+}
+
+.play:hover {
+    transform: scale(1.06);
+}
+
+/* AÇÕES */
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 45px;
+    padding: 0 8px;
+}
+
+.action {
+    font-size: 24px;
+    color: #c2cdd5;
+}
+
+.action.active {
+    color: #80df83;
+}
+
+/* LISTA */
+
+.track-panel {
+    display: none;
+    margin-top: 30px;
+    padding: 20px;
+    background: #263b4a;
+    border-radius: 14px;
+}
+
+.track-panel.show {
+    display: block;
+}
+
+.track-panel h2 {
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.track {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 5px;
+    border-bottom: 1px solid #52616d;
+    color: #d2dce2;
+    cursor: pointer;
+}
+
+.track-number {
+    color: #aab8c2;
+    width: 22px;
+}
+
+.track-name {
+    flex: 1;
+}
+
+.track-duration {
+    font-size: 12px;
+    color: #aab8c2;
+}
+
+.track.active {
+    color: #80df83;
+}
+
+/* CRÉDITOS DA CONTRACAPA */
+
+.credits {
+    display: none;
+    margin-top: 18px;
+    text-align: center;
+    color: #c2ccd3;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* VOLUME */
+
+.volume {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+.volume input {
+    flex: 1;
+    accent-color: #80df83;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 480px) {
+    main {
+        padding: 20px 25px 35px;
+    }
+
+    .album-info h1 {
+        font-size: 22px;
+    }
+
+    .controls {
+        margin-top: 30px;
+    }
+
+    .control {
+        font-size: 20px;
+    }
+
+    .play {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .album-card {
+        transition: none;
+    }
+}
+</style>
 </head>
+
 <body>
 
-    <!-- Conteúdo do seu site -->
-    <div style="padding: 40px; text-align: center; color: #333;">
-        <h1>Seu Site Incrível</h1>
-        <p>As pessoas verão este conteúdo ao fundo assim que fecharem o card.</p>
-    </div>
+<header>
+    <div class="logo">MY MUSIC</div>
+    <button aria-label="Mais opções">⋮</button>
+</header>
 
-    <!-- ESTRUTURA DO CARD -->
-    <div id="modalOverlay">
-        <div class="card-flutuante">
-            <button class="botao-fechar" onclick="fecharCard()">&times;</button>
-            <span class="emoji-topo">🚀</span>
-            <h2>Me dá essa força?</h2>
-            <p>"Fico muito feliz por você estar aqui! Antes de conferir o meu trabalho, por favor, me ajude a divulgá-lo.</p>
-            
-            <div class="opcoes-share">
-                <!-- Botão 1: Direto via Link -->
-                <a id="linkZap" href="#" class="btn-share whatsapp">
-                    <svg viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l114.1-29.9c32.4 17.4 68.8 26.5 106.2 26.5h.1c122.4 0 222-99.6 222-222.1 0-59.3-23.2-115-65.1-157.5zM224 438c-33.1 0-65.6-8.9-94-25.7l-6.7-4-69.8 18.3 18.7-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 54 81.2 54 130.5-.1 101.7-82.9 184.5-184.6 184.5zm100.5-137.5c-5.5-2.8-32.6-16.1-37.7-17.9-5.1-1.8-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.6-13.4 37.2-26.3 4.6-13 4.6-24.1 3.2-26.3-1.4-2.2-5-3.6-10.5-6.4z"/></svg> 
-                    Enviar para um amigo
-                </a>
+<main>
 
-                <!-- Botão 2: Direto via Link -->
-                <a id="linkStatus" href="#" class="btn-share whatsapp-status">
-                    <svg viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l114.1-29.9c32.4 17.4 68.8 26.5 106.2 26.5h.1c122.4 0 222-99.6 222-222.1 0-59.3-23.2-115-65.1-157.5zM224 438c-33.1 0-65.6-8.9-94-25.7l-6.7-4-69.8 18.3 18.7-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 54 81.2 54 130.5-.1 101.7-82.9 184.5-184.6 184.5zm100.5-137.5c-5.5-2.8-32.6-16.1-37.7-17.9-5.1-1.8-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.6-13.4 37.2-26.3 4.6-13 4.6-24.1 3.2-26.3-1.4-2.2-5-3.6-10.5-6.4z"/></svg> 
-                    Postar no meu Status
-                </a>
+    <!-- CAPA E CONTRACAPA -->
+
+    <section>
+        <div class="album-area">
+
+            <div
+                class="album-card"
+                id="albumCard"
+                role="button"
+                tabindex="0"
+                aria-label="Virar álbum"
+                aria-pressed="false"
+            >
+
+                <div class="album-face">
+                    <img src="capa.jpg" alt="Capa do álbum">
+                </div>
+
+                <div class="album-face album-back">
+                    <img src="contracapa.jpg" alt="Contracapa do álbum">
+                </div>
+
             </div>
+
         </div>
-    </div>
 
-    <!-- SCRIPT CORRIGIDO -->
-    <script>
-        // 1. CONFIGURAÇÃO DA SUA MENSAGEM COM O SEU LINK REAL
-        const TEXTO_MENSAGEM = "Olha esse projeto incrível! 🚀\n\nAchei muito maneiro a iniciativa deste jovem e resolvi apoiar! Dá uma olhada você também.\n\n👉 https://arturvilanova.github.io/lindos-horizontes/index.html";
+        <div class="flip-hint" id="flipHint">
+            Toque na capa para ver a contracapa ↻
+        </div>
+    </section>
 
-        const mensagemCodificada = encodeURIComponent(TEXTO_MENSAGEM);
 
-        // 2. MONTA A ROTA OFICIAL DE COMPARTILHAMENTO
-        const linkApi = "https://api.whatsapp.com/send?text=" + mensagemCodificada;
+    <!-- INFORMAÇÕES -->
 
-        // Injeta a rota diretamente no atributo href do HTML para o navegador não travar
-        document.getElementById('linkZap').href = linkApi;
-        document.getElementById('linkStatus').href = linkApi;
+    <section class="album-info">
 
-        // Abre o card automaticamente 1.5 segundos após carregar a página
-        window.onload = function() {
-            setTimeout(function() {
-                document.getElementById('modalOverlay').classList.add('ativo');
-            }, 1500); 
-        };
+        <div>
+            <h1>Lembranças</h1>
+            <p>Katia</p>
+        </div>
 
-        // Fecha o card
-        function fecharCard() {
-            document.getElementById('modalOverlay').classList.remove('ativo');
+        <button class="favorite" id="favorite"
+            aria-label="Adicionar aos favoritos">♡</button>
+
+    </section>
+
+
+    <!-- PROGRESSO -->
+
+    <section class="progress-area">
+
+        <input
+            class="progress"
+            id="progress"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            aria-label="Progresso da música"
+        >
+
+        <div class="times">
+            <span id="currentTime">0:00</span>
+            <span id="duration">0:00</span>
+        </div>
+
+    </section>
+
+
+    <!-- CONTROLES -->
+
+    <section class="controls">
+
+        <button class="control" id="shuffle"
+            aria-label="Aleatório">⤨</button>
+
+        <button class="control" id="previous"
+            aria-label="Anterior">|◀</button>
+
+        <button class="play" id="play"
+            aria-label="Reproduzir">▶</button>
+
+        <button class="control" id="next"
+            aria-label="Próxima">▶|</button>
+
+        <button class="control" id="repeat"
+            aria-label="Repetir">↻</button>
+
+    </section>
+
+
+    <!-- OUTRAS FUNÇÕES -->
+
+    <section class="actions">
+
+        <button class="action" id="lyrics"
+            aria-label="Letras">▤</button>
+
+        <button class="action" id="list"
+            aria-label="Lista de músicas">☷</button>
+
+        <button class="action" id="timer"
+            aria-label="Temporizador">◷</button>
+
+        <button class="action" id="share"
+            aria-label="Compartilhar">↗</button>
+
+        <button class="action" id="more"
+            aria-label="Mais opções">•••</button>
+
+    </section>
+
+
+    <!-- LISTA DE FAIXAS -->
+
+    <section class="track-panel" id="trackPanel">
+
+        <h2>Faixas do álbum</h2>
+
+        <div id="trackList"></div>
+
+    </section>
+
+
+    <!-- VOLUME -->
+
+    <section class="volume">
+        <span>🔈</span>
+
+        <input
+            id="volume"
+            type="range"
+            min="0"
+            max="100"
+            value="70"
+            aria-label="Volume"
+        >
+
+        <span>🔊</span>
+    </section>
+
+    <p id="status" style="
+        text-align:center;
+        color:#b9c7d0;
+        font-size:12px;
+        margin-top:20px;
+    "></p>
+
+</main>
+
+
+<!-- ÁUDIO -->
+
+<audio id="audio"></audio>
+
+
+<script>
+
+// =====================================
+// CONFIGURAÇÃO DO ÁLBUM
+// =====================================
+
+const songs = [
+    { name: "Primeira música", file: "musica1.mp3" },
+    { name: "Segunda música", file: "musica2.mp3" },
+    { name: "Terceira música", file: "musica3.mp3" },
+    { name: "Quarta música", file: "musica4.mp3" },
+    { name: "Quinta música", file: "musica5.mp3" }
+];
+
+let currentTrack = 0;
+let shuffle = false;
+let repeat = false;
+let favorite = false;
+
+const audio = document.getElementById("audio");
+const playButton = document.getElementById("play");
+const progress = document.getElementById("progress");
+const albumCard = document.getElementById("albumCard");
+const status = document.getElementById("status");
+
+
+// =====================================
+// VIRAR A CAPA
+// =====================================
+
+function flipAlbum() {
+    const flipped = albumCard.classList.toggle("flipped");
+
+    albumCard.setAttribute("aria-pressed", flipped);
+
+    document.getElementById("flipHint").textContent =
+        flipped
+        ? "Toque novamente para voltar à capa ↻"
+        : "Toque na capa para ver a contracapa ↻";
+}
+
+albumCard.addEventListener("click", flipAlbum);
+
+albumCard.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        flipAlbum();
+    }
+});
+
+
+// =====================================
+// FORMATO DO TEMPO
+// =====================================
+
+function formatTime(seconds) {
+    if (!Number.isFinite(seconds)) return "0:00";
+
+    const min = Math.floor(seconds / 60);
+    const sec = Math.floor(seconds % 60);
+
+    return `${min}:${String(sec).padStart(2, "0")}`;
+}
+
+
+// =====================================
+// LISTA DE MÚSICAS
+// =====================================
+
+function renderTracks() {
+    const trackList = document.getElementById("trackList");
+
+    trackList.innerHTML = "";
+
+    songs.forEach((song, index) => {
+
+        const item = document.createElement("div");
+        item.className = "track";
+
+        if (index === currentTrack) {
+            item.classList.add("active");
         }
-    </script>
+
+        item.innerHTML = `
+            <span class="track-number">${String(index + 1).padStart(2, "0")}</span>
+            <span class="track-name"></span>
+            <span class="track-duration">♫</span>
+        `;
+
+        item.querySelector(".track-name").textContent = song.name;
+
+        item.addEventListener("click", () => {
+            selectTrack(index);
+            playMusic();
+        });
+
+        trackList.appendChild(item);
+    });
+}
+
+
+// =====================================
+// CARREGAR MÚSICA
+// =====================================
+
+function selectTrack(index) {
+    currentTrack = index;
+
+    audio.pause();
+    audio.src = songs[index].file;
+    audio.load();
+
+    progress.value = 0;
+
+    updatePlayer();
+}
+
+
+// =====================================
+// ATUALIZAR TELA
+// =====================================
+
+function updatePlayer() {
+
+    document.getElementById("currentTime").textContent =
+        formatTime(audio.currentTime);
+
+    document.getElementById("duration").textContent =
+        formatTime(audio.duration);
+
+    progress.value = audio.duration
+        ? (audio.currentTime / audio.duration) * 100
+        : 0;
+
+    renderTracks();
+}
+
+
+// =====================================
+// REPRODUZIR E PAUSAR
+// =====================================
+
+async function playMusic() {
+
+    try {
+        if (!audio.src) {
+            selectTrack(currentTrack);
+        }
+
+        await audio.play();
+
+        playButton.textContent = "Ⅱ";
+        playButton.setAttribute("aria-label", "Pausar");
+        status.textContent = "";
+
+    } catch (error) {
+        playButton.textContent = "▶";
+        status.textContent =
+            "Adicione os arquivos de áudio na pasta do projeto para ouvir as músicas.";
+    }
+}
+
+function pauseMusic() {
+    audio.pause();
+
+    playButton.textContent = "▶";
+    playButton.setAttribute("aria-label", "Reproduzir");
+}
+
+playButton.addEventListener("click", () => {
+    if (audio.paused) {
+        playMusic();
+    } else {
+        pauseMusic();
+    }
+});
+
+
+// =====================================
+// PRÓXIMA MÚSICA
+// =====================================
+
+function nextTrack() {
+
+    let next = currentTrack + 1;
+
+    if (shuffle && songs.length > 1) {
+        do {
+            next = Math.floor(Math.random() * songs.length);
+        } while (next === currentTrack);
+    } else if (next >= songs.length) {
+        next = repeat ? 0 : songs.length - 1;
+    }
+
+    selectTrack(next);
+    playMusic();
+}
+
+document.getElementById("next").addEventListener("click", nextTrack);
+
+
+// =====================================
+// MÚSICA ANTERIOR
+// =====================================
+
+document.getElementById("previous").addEventListener("click", () => {
+
+    if (audio.currentTime > 3) {
+        audio.currentTime = 0;
+        return;
+    }
+
+    let previous = currentTrack - 1;
+
+    if (previous < 0) previous = songs.length - 1;
+
+    selectTrack(previous);
+    playMusic();
+});
+
+
+// =====================================
+// EVENTOS DO ÁUDIO
+// =====================================
+
+audio.addEventListener("timeupdate", updatePlayer);
+audio.addEventListener("loadedmetadata", updatePlayer);
+
+audio.addEventListener("ended", () => {
+
+    if (repeat) {
+        audio.currentTime = 0;
+        playMusic();
+    } else if (currentTrack < songs.length - 1 || shuffle) {
+        nextTrack();
+    } else {
+        pauseMusic();
+    }
+
+});
+
+audio.addEventListener("error", () => {
+    status.textContent =
+        "Não foi possível carregar esta música. Confira o arquivo de áudio.";
+});
+
+
+// =====================================
+// BARRA DE PROGRESSO
+// =====================================
+
+progress.addEventListener("input", () => {
+
+    if (Number.isFinite(audio.duration)) {
+        audio.currentTime =
+            (progress.value / 100) * audio.duration;
+    }
+
+});
+
+
+// =====================================
+// VOLUME
+// =====================================
+
+document.getElementById("volume").addEventListener("input", event => {
+    audio.volume = event.target.value / 100;
+});
+
+audio.volume = 0.7;
+
+
+// =====================================
+// ALEATÓRIO
+// =====================================
+
+document.getElementById("shuffle").addEventListener("click", event => {
+    shuffle = !shuffle;
+    event.currentTarget.classList.toggle("active", shuffle);
+});
+
+
+// =====================================
+// REPETIÇÃO
+// =====================================
+
+document.getElementById("repeat").addEventListener("click", event => {
+    repeat = !repeat;
+    event.currentTarget.classList.toggle("active", repeat);
+});
+
+
+// =====================================
+// FAVORITOS
+// =====================================
+
+document.getElementById("favorite").addEventListener("click", event => {
+
+    favorite = !favorite;
+
+    event.currentTarget.textContent = favorite ? "♥" : "♡";
+    event.currentTarget.classList.toggle("active", favorite);
+
+});
+
+
+// =====================================
+// ABRIR LISTA
+// =====================================
+
+document.getElementById("list").addEventListener("click", event => {
+
+    document.getElementById("trackPanel").classList.toggle("show");
+
+    event.currentTarget.classList.toggle("active");
+
+});
+
+
+// =====================================
+// OUTRAS AÇÕES DEMONSTRATIVAS
+// =====================================
+
+document.getElementById("lyrics").addEventListener("click", () => {
+    status.textContent = "Área de letras: funcionalidade futura.";
+});
+
+document.getElementById("timer").addEventListener("click", () => {
+    status.textContent = "Temporizador: funcionalidade futura.";
+});
+
+document.getElementById("more").addEventListener("click", () => {
+    status.textContent = "Mais opções em desenvolvimento.";
+});
+
+document.getElementById("share").addEventListener("click", async () => {
+    if (navigator.share) {
+        try {
+            await navigator.share({
+                title: "MY MUSIC",
+                text: "Confira este álbum!"
+            });
+        } catch (error) {
+            // Compartilhamento cancelado.
+        }
+    } else {
+        status.textContent = "Compartilhamento não disponível neste navegador.";
+    }
+});
+
+
+// =====================================
+// INICIALIZAÇÃO
+// =====================================
+
+selectTrack(0);
+audio.volume = 0.7;
+
+</script>
 
 </body>
 </html>
