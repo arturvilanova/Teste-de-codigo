@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#20364b">
 <title>MY MUSIC</title>
 
 <style>
@@ -15,30 +16,39 @@
 
 body {
     min-height: 100vh;
+    min-height: 100svh;
     background: #20364b;
     color: #fff;
     font-family: Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+}
+
+button {
+    border: none;
+    background: none;
+    color: inherit;
+    cursor: pointer;
 }
 
 .player {
     width: 100%;
     max-width: 500px;
     min-height: 100vh;
-    padding: 35px 7% 45px;
+    min-height: 100svh;
+    margin: auto;
+    padding: clamp(12px, 2.5vh, 24px) 6%;
     display: flex;
     flex-direction: column;
     justify-content: center;
 }
 
-/* CAPA */
+/* CAPA E CONTRACAPA */
 
 .album-container {
-    width: 100%;
+    width: min(78vw, 360px, 34svh);
     aspect-ratio: 1 / 1;
+    margin: 0 auto;
     perspective: 1200px;
+    flex-shrink: 0;
 }
 
 .album-card {
@@ -46,7 +56,7 @@ body {
     width: 100%;
     height: 100%;
     transform-style: preserve-3d;
-    transition: transform 0.8s ease;
+    transition: transform .8s ease;
     cursor: pointer;
 }
 
@@ -57,16 +67,18 @@ body {
 .album-face {
     position: absolute;
     inset: 0;
-    border-radius: 28px;
+    border-radius: 17px;
     overflow: hidden;
     backface-visibility: hidden;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,.22);
 }
 
 .album-face img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
 }
 
 .album-back {
@@ -77,29 +89,29 @@ body {
 
 .album-info {
     text-align: center;
-    margin-top: 42px;
+    margin-top: clamp(16px, 2.5vh, 25px);
 }
 
 .album-info h1 {
-    font-size: clamp(27px, 5vw, 40px);
+    font-size: clamp(23px, 5vw, 30px);
     font-weight: 700;
-    margin-bottom: 22px;
+    margin-bottom: 8px;
 }
 
 .album-info p {
-    font-size: clamp(24px, 4vw, 34px);
+    font-size: clamp(18px, 4vw, 23px);
     color: #c5cbd2;
 }
 
-/* PROGRESSO */
+/* BARRA DE PROGRESSO */
 
 .progress-area {
-    margin-top: 75px;
+    margin-top: clamp(22px, 4vh, 38px);
 }
 
 .progress-bar {
     width: 100%;
-    height: 10px;
+    height: 7px;
     background: #627181;
     border-radius: 20px;
     position: relative;
@@ -107,8 +119,8 @@ body {
 }
 
 .progress-fill {
-    height: 100%;
     width: 0%;
+    height: 100%;
     background: #62e653;
     border-radius: 20px;
     position: relative;
@@ -117,11 +129,11 @@ body {
 .progress-fill::after {
     content: "";
     position: absolute;
-    right: -12px;
+    right: -8px;
     top: 50%;
     transform: translateY(-50%);
-    width: 24px;
-    height: 24px;
+    width: 16px;
+    height: 16px;
     background: #62e653;
     border-radius: 50%;
 }
@@ -129,8 +141,8 @@ body {
 .time-info {
     display: flex;
     justify-content: space-between;
-    margin-top: 22px;
-    font-size: 23px;
+    margin-top: 12px;
+    font-size: 16px;
     color: #d0d5dc;
 }
 
@@ -141,85 +153,115 @@ body {
     grid-template-columns: repeat(5, 1fr);
     align-items: center;
     justify-items: center;
-    margin-top: 55px;
-    gap: 5px;
+    width: 100%;
+    max-width: 330px;
+    margin: clamp(20px, 3.5vh, 32px) auto 0;
+    gap: 4px;
 }
 
 .control-btn {
-    width: 48px;
-    height: 55px;
+    width: 43px;
+    height: 43px;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: transparent;
+    background: #405968;
     color: white;
-    border: none;
     border-radius: 50%;
-    cursor: pointer;
-    transition: transform 0.2s;
+    transition: transform .2s, background .2s;
 }
 
 .control-btn:active {
-    transform: scale(0.88);
+    transform: scale(.90);
 }
 
 .control-btn svg {
-    width: 38px;
-    height: 38px;
-    fill: currentColor;
+    width: 22px;
+    height: 22px;
+    fill: none;
     stroke: currentColor;
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
 }
 
+/* BOTÃO PLAY */
+
 .play-btn {
-    width: 94px;
-    height: 94px;
-    border-radius: 50%;
+    width: 65px;
+    height: 65px;
     background: #fff;
     color: #20364b;
+    border-radius: 50%;
 }
 
 .play-btn svg {
-    width: 43px;
-    height: 43px;
+    width: 27px;
+    height: 27px;
 }
 
 .control-btn.active {
     color: #62e653;
 }
 
+/* MENSAGEM */
+
+#status {
+    text-align: center;
+    color: #c1cbd1;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+/* TELAS MENORES OU MAIS BAIXAS */
+
 @media (max-width: 380px) {
     .player {
-        padding-left: 6%;
-        padding-right: 6%;
+        padding-left: 5%;
+        padding-right: 5%;
     }
 
-    .album-info {
-        margin-top: 30px;
-    }
-
-    .progress-area {
-        margin-top: 48px;
-    }
-
-    .controls {
-        margin-top: 40px;
+    .album-container {
+        width: min(76vw, 320px, 32svh);
     }
 
     .control-btn {
-        width: 40px;
+        width: 39px;
+        height: 39px;
     }
 
     .control-btn svg {
-        width: 31px;
-        height: 31px;
+        width: 20px;
+        height: 20px;
     }
 
     .play-btn {
-        width: 76px;
-        height: 76px;
+        width: 58px;
+        height: 58px;
+    }
+}
+
+@media (max-height: 700px) {
+    .album-container {
+        width: min(68vw, 280px, 30svh);
+    }
+
+    .album-info {
+        margin-top: 13px;
+    }
+
+    .progress-area {
+        margin-top: 18px;
+    }
+
+    .controls {
+        margin-top: 17px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .album-card {
+        transition: none;
     }
 }
 </style>
@@ -229,26 +271,38 @@ body {
 
 <main class="player">
 
+    <!-- CAPA E CONTRACAPA -->
+
     <div class="album-container">
-        <div class="album-card" id="albumCard">
+        <div class="album-card" id="albumCard"
+             role="button"
+             tabindex="0"
+             aria-label="Virar álbum"
+             aria-pressed="false">
 
             <div class="album-face">
-                <img src="Capa/file_000000004b10820ea39175a585ac9a1e.png"
-                     alt="Capa do álbum">
+                <img
+                    src="Capa/file_000000004b10820ea39175a585ac9a1e.png"
+                    alt="Capa do álbum">
             </div>
 
             <div class="album-face album-back">
-                <img src="Capa/file_000000000110820ebaf2c065a0ed5523.png"
-                     alt="Contracapa do álbum">
+                <img
+                    src="Capa/file_000000000110820ebaf2c065a0ed5523.png"
+                    alt="Contracapa do álbum">
             </div>
 
         </div>
     </div>
 
+    <!-- MÚSICA E ARTISTA -->
+
     <div class="album-info">
         <h1>Lembranças</h1>
         <p>Katia</p>
     </div>
+
+    <!-- PROGRESSO -->
 
     <div class="progress-area">
 
@@ -263,38 +317,50 @@ body {
 
     </div>
 
+    <!-- CONTROLES -->
+
     <div class="controls">
 
         <!-- ALEATÓRIO -->
-        <button class="control-btn" id="shuffleBtn" aria-label="Aleatório">
+
+        <button class="control-btn" id="shuffleBtn"
+                aria-label="Aleatório">
             <svg viewBox="0 0 24 24">
                 <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M4 4l5 5M16 16l5 5"/>
             </svg>
         </button>
 
         <!-- ANTERIOR -->
-        <button class="control-btn" id="prevBtn" aria-label="Anterior">
+
+        <button class="control-btn" id="prevBtn"
+                aria-label="Reiniciar música">
             <svg viewBox="0 0 24 24">
                 <path d="M6 5v14M20 5L8 12l12 7z"/>
             </svg>
         </button>
 
         <!-- PLAY -->
-        <button class="control-btn play-btn" id="playBtn" aria-label="Reproduzir">
+
+        <button class="control-btn play-btn" id="playBtn"
+                aria-label="Reproduzir">
             <svg id="playIcon" viewBox="0 0 24 24">
                 <path d="M7 4v16l13-8z"/>
             </svg>
         </button>
 
         <!-- PRÓXIMA -->
-        <button class="control-btn" id="nextBtn" aria-label="Próxima">
+
+        <button class="control-btn" id="nextBtn"
+                aria-label="Reiniciar música">
             <svg viewBox="0 0 24 24">
                 <path d="M18 5v14M4 5l12 7-12 7z"/>
             </svg>
         </button>
 
         <!-- REPETIR -->
-        <button class="control-btn" id="repeatBtn" aria-label="Repetir">
+
+        <button class="control-btn" id="repeatBtn"
+                aria-label="Repetir">
             <svg viewBox="0 0 24 24">
                 <path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/>
             </svg>
@@ -302,21 +368,33 @@ body {
 
     </div>
 
+    <p id="status"></p>
+
+    <!-- ÁUDIO -->
+
     <audio id="audio" preload="metadata" src="musica.mp3"></audio>
 
 </main>
 
 <script>
+
 const audio = document.getElementById("audio");
 const playBtn = document.getElementById("playBtn");
 const playIcon = document.getElementById("playIcon");
+
 const progressBar = document.getElementById("progressBar");
 const progressFill = document.getElementById("progressFill");
+
 const currentTime = document.getElementById("currentTime");
 const duration = document.getElementById("duration");
+
 const repeatBtn = document.getElementById("repeatBtn");
 const shuffleBtn = document.getElementById("shuffleBtn");
+
 const albumCard = document.getElementById("albumCard");
+const status = document.getElementById("status");
+
+/* FORMATO DO TEMPO */
 
 function formatTime(time) {
     if (!Number.isFinite(time)) return "0:00";
@@ -332,19 +410,27 @@ function formatTime(time) {
 function updatePlayIcon() {
     if (audio.paused) {
         playIcon.innerHTML = '<path d="M7 4v16l13-8z"/>';
+        playBtn.setAttribute("aria-label", "Reproduzir");
     } else {
         playIcon.innerHTML = '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
+        playBtn.setAttribute("aria-label", "Pausar");
     }
 }
 
-playBtn.addEventListener("click", () => {
+playBtn.addEventListener("click", async () => {
+
     if (audio.paused) {
-        audio.play().catch(error => {
-            console.error("Não foi possível reproduzir:", error);
-        });
+        try {
+            await audio.play();
+            status.textContent = "";
+        } catch (error) {
+            status.textContent =
+                "Confira se o arquivo musica.mp3 está na pasta correta.";
+        }
     } else {
         audio.pause();
     }
+
 });
 
 audio.addEventListener("play", updatePlayIcon);
@@ -357,52 +443,103 @@ audio.addEventListener("loadedmetadata", () => {
     duration.textContent = formatTime(audio.duration);
 });
 
-audio.addEventListener("timeupdate", () => {
-    currentTime.textContent = formatTime(audio.currentTime);
-
-    if (audio.duration) {
-        const percent = (audio.currentTime / audio.duration) * 100;
-        progressFill.style.width = percent + "%";
-    }
+audio.addEventListener("durationchange", () => {
+    duration.textContent = formatTime(audio.duration);
 });
 
-progressBar.addEventListener("click", (event) => {
-    if (!audio.duration) return;
+audio.addEventListener("timeupdate", () => {
+
+    currentTime.textContent = formatTime(audio.currentTime);
+
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        const percent =
+            (audio.currentTime / audio.duration) * 100;
+
+        progressFill.style.width = percent + "%";
+    }
+
+});
+
+/* CLICAR NA BARRA */
+
+progressBar.addEventListener("click", event => {
+
+    if (!Number.isFinite(audio.duration) || audio.duration <= 0) {
+        return;
+    }
 
     const rect = progressBar.getBoundingClientRect();
-    const position = (event.clientX - rect.left) / rect.width;
 
-    audio.currentTime = position * audio.duration;
+    const position =
+        (event.clientX - rect.left) / rect.width;
+
+    audio.currentTime =
+        Math.max(0, Math.min(1, position)) * audio.duration;
+
 });
 
 /* ANTERIOR E PRÓXIMA */
 
-document.getElementById("prevBtn").addEventListener("click", () => {
+function restartMusic() {
     audio.currentTime = 0;
-});
+}
 
-document.getElementById("nextBtn").addEventListener("click", () => {
-    audio.currentTime = 0;
-});
+document.getElementById("prevBtn")
+    .addEventListener("click", restartMusic);
+
+document.getElementById("nextBtn")
+    .addEventListener("click", restartMusic);
 
 /* REPETIR */
 
 repeatBtn.addEventListener("click", () => {
+
     audio.loop = !audio.loop;
+
     repeatBtn.classList.toggle("active", audio.loop);
+
 });
 
 /* ALEATÓRIO */
 
 shuffleBtn.addEventListener("click", () => {
+
     shuffleBtn.classList.toggle("active");
+
 });
 
-/* VIRAR CAPA */
+/* VIRAR A CAPA */
 
-albumCard.addEventListener("click", () => {
-    albumCard.classList.toggle("flipped");
+function flipAlbum() {
+
+    const flipped = albumCard.classList.toggle("flipped");
+
+    albumCard.setAttribute("aria-pressed", flipped);
+
+}
+
+albumCard.addEventListener("click", flipAlbum);
+
+albumCard.addEventListener("keydown", event => {
+
+    if (event.key === "Enter" || event.key === " ") {
+
+        event.preventDefault();
+        flipAlbum();
+
+    }
+
 });
+
+/* ERRO DE ÁUDIO */
+
+audio.addEventListener("error", () => {
+
+    status.textContent =
+        "Não foi possível carregar musica.mp3. Confira o arquivo.";
+
+});
+
 </script>
 
 </body>
