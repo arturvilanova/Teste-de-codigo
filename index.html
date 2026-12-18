@@ -49,10 +49,9 @@ button {
     margin: 0 auto 25px;
     padding: 8px 12px;
 
-    display: grid;
-    grid-template-columns: auto 1fr 1fr 1.45fr;
+    display: flex;
     align-items: center;
-    justify-items: center;
+    justify-content: center;
     gap: 9px;
 
     background: #fff;
@@ -66,13 +65,16 @@ button {
     font-weight: 800;
     letter-spacing: -1px;
     white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .platform-logo {
-    width: 100%;
-    height: 25px;
+    height: 22px;
+    width: auto;
+    max-width: none;
     display: block;
     object-fit: contain;
+    flex-shrink: 0;
 }
 
 /* CAPA */
@@ -253,7 +255,7 @@ button {
     }
 
     .platform-logo {
-        height: 22px;
+        height: 21px;
     }
 
     .album-container {
@@ -296,12 +298,16 @@ button {
     }
 
     .platform-bar {
-        gap: 5px;
+        gap: 6px;
         padding: 7px 8px;
     }
 
+    .platform-title {
+        font-size: 14px;
+    }
+
     .platform-logo {
-        height: 21px;
+        height: 19px;
     }
 
     .control-btn {
@@ -400,7 +406,6 @@ button {
 
     <section class="controls">
 
-        <!-- ALEATÓRIO -->
         <button class="control-btn" id="shuffleBtn"
                 aria-label="Aleatório">
             <svg viewBox="0 0 24 24">
@@ -412,7 +417,6 @@ button {
             </svg>
         </button>
 
-        <!-- ANTERIOR -->
         <button class="control-btn" id="prevBtn"
                 aria-label="Anterior">
             <svg viewBox="0 0 24 24">
@@ -421,7 +425,6 @@ button {
             </svg>
         </button>
 
-        <!-- PLAY -->
         <button class="control-btn play-btn" id="playBtn"
                 aria-label="Reproduzir">
             <svg id="playIcon" viewBox="0 0 24 24">
@@ -429,7 +432,6 @@ button {
             </svg>
         </button>
 
-        <!-- PRÓXIMA -->
         <button class="control-btn" id="nextBtn"
                 aria-label="Próxima">
             <svg viewBox="0 0 24 24">
@@ -438,7 +440,6 @@ button {
             </svg>
         </button>
 
-        <!-- REPETIR -->
         <button class="control-btn" id="repeatBtn"
                 aria-label="Repetir">
             <svg viewBox="0 0 24 24">
@@ -462,7 +463,6 @@ button {
 </main>
 
 <script>
-
 const audio = document.getElementById("audio");
 const albumCard = document.getElementById("albumCard");
 
@@ -585,7 +585,6 @@ shuffleBtn.addEventListener("click", () => {
 albumCard.addEventListener("click", () => {
     albumCard.classList.toggle("flipped");
 });
-
 </script>
 
 </body>
